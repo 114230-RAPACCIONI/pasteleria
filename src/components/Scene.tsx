@@ -2,7 +2,7 @@ import { useState, type CSSProperties } from 'react';
 import { site } from '@/config/site';
 import type { Family } from '@/data/products';
 import { buildWhatsAppUrl, productOrderMessage } from '@/lib/whatsapp';
-import { formatPrice, nameChars, nameLines, sceneLabel, themeVars } from '@/lib/stage';
+import { formatPrice, nameChars, priceFor, nameLines, sceneLabel, themeVars } from '@/lib/stage';
 import ChoiceGroup from './ChoiceGroup';
 import OrderLink from './OrderLink';
 import ProductArt from './ProductArt';
@@ -45,7 +45,7 @@ export default function Scene({
       productName: product.name,
       familyLabel: family.label,
       format,
-      price: product.price,
+      price: priceFor(product, format),
     }),
   );
   const headingId = `scene-${family.id}-title`;
@@ -142,8 +142,8 @@ export default function Scene({
       <div className="scene__col scene__col--right">
         <p className="scene__price" data-fade aria-live="polite">
           <span className="sr-only">Precio: </span>
-          <span key={product.id} className="swap">
-            {formatPrice(product.price)}
+          <span key={`${product.id}-${format}`} className="swap">
+            {formatPrice(priceFor(product, format))}
           </span>
         </p>
 

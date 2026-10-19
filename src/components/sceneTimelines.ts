@@ -71,7 +71,7 @@ const SCRUB: Record<FamilyId, (scene: HTMLElement, tl: gsap.core.Timeline) => vo
       )
       .fromTo(pick(scene, '[data-scene-name]'), { xPercent: 0 }, { xPercent: 6 }, 0);
   },
-  // «Partido al medio»: la tapa se separa del alfajor.
+  // Galletitas: la tapa se separa del alfajor.
   galletitas: (scene, tl) => {
     tl.fromTo(pick(scene, '[data-half="top"]'), { y: 0, rotate: 0 }, { y: -46, rotate: -5 }, 0)
       .fromTo(pick(scene, '[data-half="bottom"]'), { y: 0 }, { y: 14 }, 0)
@@ -83,7 +83,7 @@ const SCRUB: Record<FamilyId, (scene: HTMLElement, tl: gsap.core.Timeline) => vo
       )
       .fromTo(pick(scene, '[data-scene-name]'), { xPercent: 0 }, { xPercent: -5 }, 0);
   },
-  // «Una no alcanza»: el budín crece y los muffins se asoman.
+  // Budines y muffins: el budín crece y los muffins se asoman.
   budines: (scene, tl) => {
     tl.fromTo(
       pick(scene, '[data-piece="whole"] [data-body]'),

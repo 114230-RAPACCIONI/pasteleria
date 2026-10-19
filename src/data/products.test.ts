@@ -15,8 +15,15 @@ describe('catálogo', () => {
     expect(new Set(productIds).size).toBe(productIds.length);
   });
 
-  it('no inventa precios: todos son null hasta que el negocio los informe', () => {
-    expect(products.every((product) => product.price === null)).toBe(true);
+  it('todos tienen descripción, formatos y un precio por formato (contenido de borrador)', () => {
+    for (const product of products) {
+      expect(product.description.length).toBeGreaterThan(0);
+      expect(product.formats.length).toBeGreaterThan(0);
+      expect(product.price).toBe(product.formatPrices?.[product.formats[0] ?? '']);
+      for (const format of product.formats) {
+        expect(product.formatPrices?.[format]).toBeGreaterThan(0);
+      }
+    }
   });
 
   it('cada familia tiene tema de tres colores y al menos un producto', () => {

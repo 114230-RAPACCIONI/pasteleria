@@ -4,6 +4,7 @@ import {
   gradientCss,
   nameChars,
   nameLines,
+  priceFor,
   sceneIndexAt,
   sceneLabel,
   scrollPositionForScene,
@@ -110,5 +111,16 @@ describe('gradientCss', () => {
         accentForeground: '#000',
       }),
     ).toBe('linear-gradient(160deg, #111111, #222222, #333333)');
+  });
+});
+
+describe('priceFor', () => {
+  const product = { price: 100, formatPrices: { Entera: 100, Porción: 20 } };
+  it('usa el precio del formato elegido', () => {
+    expect(priceFor(product, 'Porción')).toBe(20);
+  });
+  it('cae al precio base si el formato no tiene precio propio', () => {
+    expect(priceFor(product, 'Otro')).toBe(100);
+    expect(priceFor({ price: null }, undefined)).toBeNull();
   });
 });

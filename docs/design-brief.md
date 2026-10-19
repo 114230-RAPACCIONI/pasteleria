@@ -29,12 +29,12 @@ titular, el precio y las variantes.
 
 ### Escenas
 
-| #   | Familia   | Degradé (arriba → abajo)                           | Titular (borrador) | Variantes | Formatos           |
-| --- | --------- | -------------------------------------------------- | ------------------ | --------- | ------------------ |
-| 1   | Tortas    | rosa `#FFB8BE` → rojo `#F0304F` → `#B30E2C`        | Mala influencia.   | sabor     | Entera / Porción   |
-| 2   | Alfajores | crema `#FFD9A0` → caramelo `#C77A1E` → `#4A2517`   | Partido al medio.  | cobertura | Unidad / Caja      |
-| 3   | Pepas     | amarillo `#FFE08A` → naranja `#FF7A2B` → `#E0430E` | Una no alcanza.    | relleno   | Presentación A / B |
-| —   | Cierre    | mezcla de los tres                                 | Bueno. ¿Pedimos?   | —         | WhatsApp           |
+| #   | Familia   | Degradé (arriba → abajo)                           | Titular (borrador)         | Variantes | Formatos           |
+| --- | --------- | -------------------------------------------------- | -------------------------- | --------- | ------------------ |
+| 1   | Tortas    | rosa `#FFB8BE` → rojo `#F0304F` → `#B30E2C`        | Cortá y no preguntes.      | sabor     | Entera / Porción   |
+| 2   | Alfajores | crema `#FFD9A0` → caramelo `#C77A1E` → `#4A2517`   | Solo uno, dijiste.         | cobertura | Unidad / Caja      |
+| 3   | Pepas     | amarillo `#FFE08A` → naranja `#FF7A2B` → `#E0430E` | Para el café de las cinco. | relleno   | Presentación A / B |
+| —   | Cierre    | mezcla de los tres                                 | Bueno. ¿Pedimos?           | —         | WhatsApp           |
 
 Los titulares son **borradores**: no están aprobados. Nombres, precios, descripciones y variantes
 reales están pendientes (`[A DEFINIR]`).

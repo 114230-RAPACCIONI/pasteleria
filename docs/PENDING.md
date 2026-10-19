@@ -18,12 +18,15 @@ resuelve (borrar el ítem al completarlo).
 ## Marca y contenido
 
 - [ ] Logo de Yins (el nombre ya está cargado).
-- [ ] **Aprobar la agrupación en 4 escenas** (tortas / tartas / galletitas y alfajores / budines y muffins; brownie quedó con budines por afinidad, a confirmar) y el titular de «Tartas» (hoy `[TITULAR A DEFINIR]`).
+- [ ] **Aprobar la agrupación en 4 escenas** (tortas / tartas / galletitas y alfajores / budines y muffins; brownie quedó con budines por afinidad, a confirmar) .
 - [ ] Personalidad de la marca (ver preguntas abiertas en `docs/design-brief.md`).
 - [ ] Catálogo real: nombres, descripciones, precios, tamaños y variantes de los 18 productos
-      ya listados en `src/data/products.ts`. Hoy todo es `[A DEFINIR]`.
-- [ ] Aprobar o cambiar los titulares borrador («Mala influencia.», «Partido al medio.»,
-      «Una no alcanza.», «Bueno. ¿Pedimos?»).
+      ya listados en `src/data/products.ts`. Hoy son **borradores coherentes inventados**
+      (descripciones, formatos, variantes y precios en ARS): no son datos del negocio. Reemplazar
+      antes de publicar; sobre todo los precios, que viajan en el mensaje de WhatsApp.
+- [ ] Aprobar o cambiar el titular del cierre («Bueno. ¿Pedimos?»). Los de las cuatro escenas
+      quedaron elegidos: «Cortá y no preguntes.», «Crocante por abajo.», «Solo uno, dijiste.»,
+      «Para el café de las cinco.».
 - [ ] Datos operativos: zona de entrega/retiro, horarios, plazos de encargo, mínimo de compra.
 
 ## Cierre, SEO y publicación (Etapa 4)

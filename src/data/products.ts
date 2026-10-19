@@ -34,6 +34,8 @@ export interface Product {
   description: string;
   /** Precio en ARS o `null` si todavía no está definido. */
   price: number | null;
+  /** Precio por formato cuando difiere del precio base (que corresponde al primer formato). */
+  formatPrices?: Readonly<Record<string, number>>;
   /** Formatos disponibles (entera, porción, caja…). Vacío = sin definir. */
   formats: readonly string[];
   /** Variantes (sabor, relleno…). Vacío = sin definir. */
@@ -51,25 +53,44 @@ export interface Family {
   products: readonly Product[];
 }
 
-const TBD = '[A DEFINIR]';
-
-const item = (id: string, name: string, formats: readonly string[] = []): Product => ({
+/**
+ * Contenido de BORRADOR: descripciones, formatos, variantes y precios son propuestas coherentes
+ * con el nombre de cada producto, no datos confirmados por el negocio (ver docs/PENDING.md).
+ */
+const item = (
+  id: string,
+  name: string,
+  description: string,
+  formats: readonly (readonly [label: string, price: number])[],
+  variants: readonly (readonly [label: string, swatch: string])[],
+): Product => ({
   id,
   name,
-  description: TBD,
-  price: null,
-  formats,
-  variants: [],
+  description,
+  price: formats[0]?.[1] ?? null,
+  formatPrices: Object.fromEntries(formats),
+  formats: formats.map(([label]) => label),
+  variants: variants.map(([label, swatch]) => ({
+    id: label.toLowerCase().replace(/\s+/g, '-'),
+    label,
+    swatch,
+  })),
   // Foto provisoria de stock (Pexels): ver docs/PENDING.md. Reemplazar por la foto real.
   image: `${id}.jpg`,
 });
+
+const WHOLE_SLICE = (whole: number, slice: number) =>
+  [
+    ['Entera', whole],
+    ['Porción', slice],
+  ] as const;
 
 export const families: readonly Family[] = [
   {
     id: 'tortas',
     label: 'Tortas',
-    headline: 'Mala influencia.',
-    copyStatus: 'draft',
+    headline: 'Cortá y no preguntes.',
+    copyStatus: 'approved',
     theme: {
       gradient: ['#FFB8BE', '#F0304F', '#B30E2C'],
       foreground: '#FFFFFF',
@@ -77,17 +98,53 @@ export const families: readonly Family[] = [
       accentForeground: '#B30E2C',
     },
     products: [
-      item('carrot-cake', 'Carrot cake', ['Entera', 'Porción']),
-      item('matilda', 'Matilda', ['Entera', 'Porción']),
-      item('red-velvet', 'Red velvet', ['Entera', 'Porción']),
-      item('selva-negra', 'Selva negra', ['Entera', 'Porción']),
+      item(
+        'carrot-cake',
+        'Carrot cake',
+        'Bizcochuelo húmedo de zanahoria y nueces, con frosting de queso crema.',
+        WHOLE_SLICE(32000, 5200),
+        [
+          ['Nueces', '#C9A27A'],
+          ['Pasas', '#6B3A2A'],
+        ],
+      ),
+      item(
+        'matilda',
+        'Matilda',
+        'Torta de chocolate bien húmeda, rellena y cubierta con ganache.',
+        WHOLE_SLICE(34000, 5500),
+        [
+          ['Dulce de leche', '#C98A4B'],
+          ['Crema', '#FFF1DC'],
+        ],
+      ),
+      item(
+        'red-velvet',
+        'Red velvet',
+        'Bizcochuelo rojo suave con capas de crema de queso.',
+        WHOLE_SLICE(36000, 5800),
+        [
+          ['Queso crema', '#FFF7E0'],
+          ['Frutos rojos', '#B30E2C'],
+        ],
+      ),
+      item(
+        'selva-negra',
+        'Selva negra',
+        'Chocolate, crema chantilly y cerezas sobre bizcochuelo embebido.',
+        WHOLE_SLICE(35000, 5600),
+        [
+          ['Cerezas', '#7A0F1F'],
+          ['Chocolate', '#3A1A12'],
+        ],
+      ),
     ],
   },
   {
     id: 'tartas',
     label: 'Tartas',
-    headline: '[TITULAR A DEFINIR]',
-    copyStatus: 'draft',
+    headline: 'Crocante por abajo.',
+    copyStatus: 'approved',
     theme: {
       gradient: ['#F4FF9A', '#C6E23B', '#6A9A12'],
       foreground: '#1B2605',
@@ -95,19 +152,58 @@ export const families: readonly Family[] = [
       accentForeground: '#F4FF9A',
     },
     products: [
-      item('lemon-pie', 'Lemon pie'),
-      item('key-lime-pie', 'Key lime pie'),
-      item('streusel-de-peras', 'Streusel de peras'),
-      item('tarta-de-frutilla', 'Tarta de frutilla'),
-      item('tarta-de-coco-y-ddl', 'Tarta de coco y DDL'),
-      item('tarta-de-ricota', 'Tarta de ricota'),
+      item(
+        'lemon-pie',
+        'Lemon pie',
+        'Base crocante, crema de limón y merengue tostado.',
+        WHOLE_SLICE(24000, 4200),
+        [['Merengue', '#FFF7E0']],
+      ),
+      item(
+        'key-lime-pie',
+        'Key lime pie',
+        'Crema fresca de lima sobre base de galletitas, bien cítrica.',
+        WHOLE_SLICE(25000, 4300),
+        [['Lima', '#9ACD32']],
+      ),
+      item(
+        'streusel-de-peras',
+        'Streusel de peras',
+        'Peras tiernas con canela bajo una cobertura crocante de manteca.',
+        WHOLE_SLICE(23000, 4000),
+        [['Canela', '#B87430']],
+      ),
+      item(
+        'tarta-de-frutilla',
+        'Tarta de frutilla',
+        'Masa sablée, crema pastelera y frutillas frescas.',
+        WHOLE_SLICE(26000, 4500),
+        [['Frutilla', '#E0304F']],
+      ),
+      item(
+        'tarta-de-coco-y-ddl',
+        'Tarta de coco y DDL',
+        'Dulce de leche, coco rallado y masa quebradiza.',
+        WHOLE_SLICE(24000, 4200),
+        [
+          ['Dulce de leche', '#C98A4B'],
+          ['Coco', '#FFF4DE'],
+        ],
+      ),
+      item(
+        'tarta-de-ricota',
+        'Tarta de ricota',
+        'Relleno cremoso de ricota con aroma a limón sobre masa dorada.',
+        WHOLE_SLICE(22000, 3900),
+        [['Limón', '#F6E66A']],
+      ),
     ],
   },
   {
     id: 'galletitas',
     label: 'Galletitas y alfajores',
-    headline: 'Partido al medio.',
-    copyStatus: 'draft',
+    headline: 'Solo uno, dijiste.',
+    copyStatus: 'approved',
     theme: {
       gradient: ['#FFD9A0', '#C77A1E', '#4A2517'],
       foreground: '#FFFFFF',
@@ -115,17 +211,63 @@ export const families: readonly Family[] = [
       accentForeground: '#4A2517',
     },
     products: [
-      item('cookies', 'Cookies'),
-      item('alfajores', 'Alfajores'),
-      item('pepas', 'Pepas'),
-      item('sablee-de-almendras', 'Sablée de almendras'),
+      item(
+        'cookies',
+        'Cookies',
+        'Crocantes por fuera, blandas por dentro, con chips de chocolate.',
+        [
+          ['Unidad', 1800],
+          ['Caja x6', 9500],
+        ],
+        [
+          ['Chocolate', '#3A1A12'],
+          ['Nuez', '#C98A4B'],
+        ],
+      ),
+      item(
+        'alfajores',
+        'Alfajores',
+        'Tapas de manteca rellenas de dulce de leche.',
+        [
+          ['Unidad', 2200],
+          ['Caja x6', 12000],
+        ],
+        [
+          ['Coco', '#FFF4DE'],
+          ['Chocolate', '#4A2517'],
+          ['Maicena', '#F6D9B6'],
+        ],
+      ),
+      item(
+        'pepas',
+        'Pepas',
+        'Galletitas de manteca con un centro de dulce de membrillo.',
+        [
+          ['Bolsa 250 g', 6500],
+          ['Bolsa 500 g', 11500],
+        ],
+        [
+          ['Membrillo', '#C03A2B'],
+          ['Dulce de leche', '#C98A4B'],
+        ],
+      ),
+      item(
+        'sablee-de-almendras',
+        'Sablée de almendras',
+        'Galletita de manteca, arenosa y con almendras.',
+        [
+          ['Bolsa 200 g', 7000],
+          ['Bolsa 400 g', 12500],
+        ],
+        [['Almendras', '#E6C9A0']],
+      ),
     ],
   },
   {
     id: 'budines',
     label: 'Budines y muffins',
-    headline: 'Una no alcanza.',
-    copyStatus: 'draft',
+    headline: 'Para el café de las cinco.',
+    copyStatus: 'approved',
     theme: {
       gradient: ['#FFE08A', '#FF7A2B', '#E0430E'],
       foreground: '#2B0E04',
@@ -133,10 +275,52 @@ export const families: readonly Family[] = [
       accentForeground: '#FFE45C',
     },
     products: [
-      item('budin-de-limon', 'Budín de limón'),
-      item('budin-de-banana', 'Budín de banana'),
-      item('muffins-de-arandanos', 'Muffins de arándanos'),
-      item('brownie', 'Brownie'),
+      item(
+        'budin-de-limon',
+        'Budín de limón',
+        'Miga húmeda y glasé de limón.',
+        [
+          ['Entero', 9500],
+          ['Rodaja', 2200],
+        ],
+        [['Glasé', '#FFF7E0']],
+      ),
+      item(
+        'budin-de-banana',
+        'Budín de banana',
+        'Banana bien madura y nueces, con miga tierna.',
+        [
+          ['Entero', 9500],
+          ['Rodaja', 2200],
+        ],
+        [
+          ['Nueces', '#C9A27A'],
+          ['Chocolate', '#3A1A12'],
+        ],
+      ),
+      item(
+        'muffins-de-arandanos',
+        'Muffins de arándanos',
+        'Muffins esponjosos con arándanos y tope azucarado.',
+        [
+          ['Unidad', 2800],
+          ['Caja x4', 10000],
+        ],
+        [['Arándanos', '#3B3A8C']],
+      ),
+      item(
+        'brownie',
+        'Brownie',
+        'Denso, con borde crocante y centro húmedo de chocolate.',
+        [
+          ['Porción', 3200],
+          ['Caja x6', 17000],
+        ],
+        [
+          ['Nuez', '#C98A4B'],
+          ['Dulce de leche', '#C98A4B'],
+        ],
+      ),
     ],
   },
 ];

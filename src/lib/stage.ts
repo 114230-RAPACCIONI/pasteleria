@@ -16,6 +16,14 @@ export function themeVars(theme: SceneTheme): Record<`--${string}`, string> {
 }
 
 /** Precio en pesos argentinos, o el marcador visible si todavía no está definido. */
+/** Precio del formato elegido; si el producto no tiene precio por formato, el base. */
+export function priceFor(
+  product: { price: number | null; formatPrices?: Readonly<Record<string, number>> },
+  format: string | undefined,
+): number | null {
+  return (format ? product.formatPrices?.[format] : undefined) ?? product.price;
+}
+
 export function formatPrice(price: number | null): string {
   if (price === null) return TBD_PRICE;
   return `$ ${price.toLocaleString('es-AR')}`;

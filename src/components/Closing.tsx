@@ -4,7 +4,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { site } from '@/config/site';
 import type { Closing as ClosingData, Family, Product } from '@/data/products';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
-import { formatPrice, themeVars } from '@/lib/stage';
+import { formatPrice, priceFor, themeVars } from '@/lib/stage';
 import { buildWhatsAppUrl, genericOrderMessage, productOrderMessage } from '@/lib/whatsapp';
 import ChoiceGroup from './ChoiceGroup';
 import OrderLink from './OrderLink';
@@ -66,7 +66,7 @@ export default function Closing({ data, families }: ClosingProps) {
         productName: selection.product.name,
         familyLabel: selection.family.label,
         format: format || undefined,
-        price: selection.product.price,
+        price: priceFor(selection.product, format),
       })
     : genericOrderMessage();
   // El fondo continúa el del escenario al terminar: sale del `to` de la última familia.
@@ -129,7 +129,9 @@ export default function Closing({ data, families }: ClosingProps) {
             <p>
               <span className="closing__kicker">{data.summaryPrefix}</span>
               <strong>{selection.product.name}</strong>
-              <span className="closing__price">{formatPrice(selection.product.price)}</span>
+              <span className="closing__price">
+                {formatPrice(priceFor(selection.product, format))}
+              </span>
             </p>
           ) : (
             <p>{data.summaryEmpty}</p>
