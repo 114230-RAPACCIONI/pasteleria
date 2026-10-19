@@ -72,7 +72,7 @@ export default function Scene({
         </span>
       </div>
 
-      <ProductArt product={product} kind={family.id} />
+      <ProductArt product={product} />
 
       <div className="scene__col scene__col--left">
         <div className="scene__nav" data-fade>

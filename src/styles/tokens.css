@@ -46,33 +46,8 @@
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --dur-ui: 0.2s;
 
-  /* ilustración provisoria de producto (se reemplaza por foto recortada) */
-  --art-sponge: #6a3b2c;
-  --art-cream: #fff1dc;
-  --art-top: #f6d9b6;
-  --art-shade: #4b2519;
+  /* sombra de las ilustraciones de producto (src/components/art) */
   --art-shadow: rgb(0 0 0 / 0.22);
-  /* tartas */
-  --art-crust: #d99a4e;
-  --art-crust-dark: #b87430;
-  --art-fill: #f6e66a;
-  --art-topping: #fff7e0;
-  /* galletitas y alfajores */
-  --art-cookie: #c98a4b;
-  --art-cookie-dark: #a86a33;
-  --art-ddl: #7a3f1a;
-  --art-coco: #fff4de;
-  /* budines y muffins */
-  --art-loaf: #d99a4e;
-  --art-loaf-top: #f1c27a;
-  --art-loaf-line: #a86a33;
-  --art-cup: #f5e6c8;
-  --art-muffin: #8a4b2a;
-  --art-berry: #3b3a8c;
-  /* brownies */
-  --art-brownie: #4a2417;
-  --art-brownie-top: #6a3b2c;
-  --art-brownie-shade: #2e140c;
 
   /* escena activa (se sobreescribe por escena) */
   --scene-from: #ffb8be;

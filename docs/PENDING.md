@@ -69,7 +69,7 @@ resuelve (borrar el ítem al completarlo).
 ## Imágenes de producto
 
 - [ ] **Fotos reales recortadas.** Hoy cada producto usa una ilustración SVG propia (entera +
-      porción, mismo estilo, sin fondo) con los colores de `src/data/products.ts` (`ART`). Se
+      porción, mismo estilo, sin fondo) dibujada a mano en `src/components/art/` (una por producto). Se
       probaron fotos de stock (Pexels) y se descartaron: tenían fondo y no eran los productos de
       Yins. Cuando haya fotos propias con transparencia, completar `image` de cada producto
       (ver skill `asset-pipeline`).

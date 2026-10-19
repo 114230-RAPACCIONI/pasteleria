@@ -105,7 +105,7 @@ export default function Closing({ data, families }: ClosingProps) {
               data-closing-in
             >
               <h3 className="chip stripe__name">{family.label}</h3>
-              {shown ? <ProductArt product={shown} kind={family.id} /> : null}
+              {shown ? <ProductArt product={shown} /> : null}
               <ChoiceGroup
                 legend={`Productos de ${family.label}`}
                 hideLegend
