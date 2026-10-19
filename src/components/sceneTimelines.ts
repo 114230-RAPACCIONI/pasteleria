@@ -12,6 +12,9 @@ import { themeVars } from '@/lib/stage';
  * Solo se anima transform y opacity.
  */
 
+// Con foto no hay pieza «porción» ni grupos internos: los selectores vacíos son esperables.
+gsap.config({ nullTargetWarn: false });
+
 function pick(scene: HTMLElement, selector: string): HTMLElement[] {
   return Array.from(scene.querySelectorAll<HTMLElement>(selector));
 }

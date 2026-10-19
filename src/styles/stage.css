@@ -472,7 +472,11 @@
   overflow: visible;
 }
 .art img {
-  object-fit: contain;
+  overflow: hidden; /* con overflow visible, object-fit: cover se pinta fuera de la caja */
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: calc(var(--radius-window) * 0.75);
+  box-shadow: 0 24px 48px -12px rgb(0 0 0 / 0.45);
 }
 
 /* ---------- barra inferior ---------- */

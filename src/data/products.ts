@@ -60,7 +60,8 @@ const item = (id: string, name: string, formats: readonly string[] = []): Produc
   price: null,
   formats,
   variants: [],
-  image: null,
+  // Foto provisoria de stock (Pexels): ver docs/PENDING.md. Reemplazar por la foto real.
+  image: `${id}.jpg`,
 });
 
 export const families: readonly Family[] = [
