@@ -1,4 +1,5 @@
-import type { FamilyId, Product } from '@/data/products';
+import type { CSSProperties } from 'react';
+import type { ArtShape, FamilyId, Product } from '@/data/products';
 
 /** Fotos recortadas: se resuelven por nombre de archivo dentro de src/assets/products. */
 const images = import.meta.glob<string>('/src/assets/products/*.{webp,avif,png,jpg}', {
@@ -12,7 +13,7 @@ function resolveImage(file: string | null): string | null {
   return images[`/src/assets/products/${file}`] ?? null;
 }
 
-/* ---------- ilustraciones provisorias por familia (se reemplazan por fotos recortadas) ---------- */
+/* ---------- ilustraciones provisorias por familia; el color sale de `product.art` ---------- */
 
 function CakeWhole() {
   return (
@@ -128,35 +129,117 @@ function LoafWhole() {
   );
 }
 
-function Muffins() {
-  const muffin = (x: number, y: number) => (
-    <g key={`${x}-${y}`} transform={`translate(${x} ${y})`}>
-      <g data-muffin>
-        <g data-bob>
-          <path d="M0 60H80L70 118H10Z" fill="var(--art-cup)" />
-          <path d="M-6 66Q40 -14 86 66Z" fill="var(--art-muffin)" />
-        </g>
-      </g>
-    </g>
-  );
+function LoafSlice() {
   return (
     <svg viewBox="0 0 220 200" focusable="false">
-      <ellipse cx="110" cy="182" rx="100" ry="12" fill="var(--art-shadow)" />
-      {muffin(8, 56)}
-      {muffin(132, 62)}
-      {muffin(70, 42)}
+      <ellipse cx="108" cy="186" rx="98" ry="12" fill="var(--art-shadow)" />
+      <path d="M46 90H170V168H46Z" fill="var(--art-loaf)" />
+      <path d="M170 90L196 70V148L170 168Z" fill="var(--art-loaf-line)" />
+      <path d="M46 90Q58 40 108 40Q158 40 170 90Z" fill="var(--art-loaf-top)" />
+      <path
+        d="M170 90Q158 40 108 40L134 22Q184 22 196 70Z"
+        fill="var(--art-loaf-top)"
+        opacity="0.7"
+      />
+      <g fill="var(--art-loaf-line)" opacity="0.55">
+        <circle cx="78" cy="116" r="4" />
+        <circle cx="116" cy="132" r="4" />
+        <circle cx="140" cy="108" r="4" />
+        <circle cx="92" cy="146" r="3" />
+      </g>
     </svg>
   );
 }
 
-function Illustration({ kind, piece }: { kind: FamilyId; piece: 'whole' | 'slice' }) {
+function MuffinCup({ x, y, scale = 1 }: { x: number; y: number; scale?: number }) {
+  return (
+    <g transform={`translate(${x} ${y}) scale(${scale})`}>
+      <g data-muffin>
+        <g data-bob>
+          <path d="M0 60H80L70 118H10Z" fill="var(--art-cup)" />
+          <path d="M-6 66Q40 -14 86 66Z" fill="var(--art-muffin)" />
+          <g fill="var(--art-berry)">
+            <circle cx="26" cy="46" r="5" />
+            <circle cx="52" cy="34" r="5" />
+            <circle cx="62" cy="54" r="4" />
+          </g>
+        </g>
+      </g>
+    </g>
+  );
+}
+
+function MuffinsWhole() {
+  return (
+    <svg viewBox="0 0 400 300" focusable="false">
+      <ellipse cx="200" cy="268" rx="175" ry="20" fill="var(--art-shadow)" />
+      <MuffinCup x={30} y={90} scale={1.5} />
+      <MuffinCup x={250} y={100} scale={1.5} />
+      <MuffinCup x={140} y={60} scale={1.6} />
+    </svg>
+  );
+}
+
+function MuffinSingle() {
+  return (
+    <svg viewBox="0 0 220 200" focusable="false">
+      <ellipse cx="110" cy="182" rx="80" ry="12" fill="var(--art-shadow)" />
+      <MuffinCup x={70} y={52} scale={1.1} />
+    </svg>
+  );
+}
+
+function BrownieWhole() {
+  return (
+    <svg viewBox="0 0 400 300" focusable="false">
+      <ellipse cx="200" cy="268" rx="175" ry="20" fill="var(--art-shadow)" />
+      <path d="M40 150L120 100H360L280 150Z" fill="var(--art-brownie-top)" />
+      <path d="M40 150H280V236H40Z" fill="var(--art-brownie)" />
+      <path d="M280 150L360 100V186L280 236Z" fill="var(--art-brownie-shade)" />
+      <g stroke="var(--art-brownie-shade)" strokeWidth="5" opacity="0.6">
+        <path d="M120 150V236" />
+        <path d="M200 150V236" />
+      </g>
+      <g fill="var(--art-brownie-shade)" opacity="0.5">
+        <ellipse cx="170" cy="128" rx="18" ry="5" />
+        <ellipse cx="256" cy="122" rx="16" ry="5" />
+        <ellipse cx="110" cy="138" rx="14" ry="4" />
+      </g>
+    </svg>
+  );
+}
+
+function BrownieSlice() {
+  return (
+    <svg viewBox="0 0 220 200" focusable="false">
+      <ellipse cx="108" cy="186" rx="98" ry="12" fill="var(--art-shadow)" />
+      <path d="M30 100L60 76H190L160 100Z" fill="var(--art-brownie-top)" />
+      <path d="M30 100H160V166H30Z" fill="var(--art-brownie)" />
+      <path d="M160 100L190 76V142L160 166Z" fill="var(--art-brownie-shade)" />
+      <path d="M44 124H146" stroke="var(--art-brownie-shade)" strokeWidth="5" opacity="0.5" />
+    </svg>
+  );
+}
+
+function Illustration({
+  kind,
+  shape,
+  piece,
+}: {
+  kind: FamilyId;
+  shape: ArtShape | undefined;
+  piece: 'whole' | 'slice';
+}) {
+  if (kind === 'budines') {
+    if (shape === 'muffins') return piece === 'whole' ? <MuffinsWhole /> : <MuffinSingle />;
+    if (shape === 'brownie') return piece === 'whole' ? <BrownieWhole /> : <BrownieSlice />;
+    return piece === 'whole' ? <LoafWhole /> : <LoafSlice />;
+  }
   switch (kind) {
     case 'tartas':
       return piece === 'whole' ? <TartWhole /> : <TartSlice />;
     case 'galletitas':
       return piece === 'whole' ? <CookieWhole /> : <CookieSlice />;
-    case 'budines':
-      return piece === 'whole' ? <LoafWhole /> : <Muffins />;
     case 'tortas':
       return piece === 'whole' ? <CakeWhole /> : <CakeSlice />;
   }
@@ -177,20 +260,25 @@ export default function ProductArt({ product, kind }: { product: Product; kind: 
   const src = resolveImage(product.image);
 
   return (
-    <div className="art" data-art aria-hidden={src ? undefined : true}>
+    <div
+      className="art"
+      data-art
+      aria-hidden={src ? undefined : true}
+      style={product.art?.palette as CSSProperties | undefined}
+    >
       <div className="art__piece art__piece--whole" data-piece="whole">
         <div className="art__body" data-body>
           {src ? (
             <img src={src} alt={product.name} width={800} height={600} decoding="async" />
           ) : (
-            <Illustration kind={kind} piece="whole" />
+            <Illustration kind={kind} shape={product.art?.shape} piece="whole" />
           )}
         </div>
       </div>
       {src ? null : (
         <div className="art__piece art__piece--slice" data-piece="slice">
           <div className="art__body" data-body>
-            <Illustration kind={kind} piece="slice" />
+            <Illustration kind={kind} shape={product.art?.shape} piece="slice" />
           </div>
         </div>
       )}

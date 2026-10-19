@@ -68,6 +68,11 @@
   --art-loaf-line: #a86a33;
   --art-cup: #f5e6c8;
   --art-muffin: #8a4b2a;
+  --art-berry: #3b3a8c;
+  /* brownies */
+  --art-brownie: #4a2417;
+  --art-brownie-top: #6a3b2c;
+  --art-brownie-shade: #2e140c;
 
   /* escena activa (se sobreescribe por escena) */
   --scene-from: #ffb8be;

@@ -66,16 +66,10 @@ resuelve (borrar el ítem al completarlo).
   escenas reales.
 - **Despliegue automático:** no configurado; requiere elegir hosting y cuenta.
 
-## Fotos de producto provisorias (stock)
+## Imágenes de producto
 
-- [ ] **Reemplazar las 18 fotos de stock por fotos reales de Yins.** Hoy cada producto muestra una
-      foto libre de Pexels en `src/assets/products/<id>.jpg` (originales en `assets-src/pexels/`,
-      no versionado). No son los productos del negocio: la persona dueña tiene que sacar las suyas
-      (ver skill `asset-pipeline`). Fotos usadas (ID de Pexels): carrot-cake 5121948,
-      matilda 2144200, red-velvet 35622247, selva-negra 36975011, lemon-pie 37174474,
-      key-lime-pie 4529015, streusel-de-peras 27098502, tarta-de-frutilla 32590845,
-      tarta-de-coco-y-ddl 7565487, tarta-de-ricota 40303598, cookies 31116124, alfajores 32554156,
-      pepas 7451529, sablee-de-almendras 13143701, budin-de-limon 30700685,
-      budin-de-banana 4114120, muffins-de-arandanos 13600669, brownie 36500587.
-- [ ] Las fotos de stock tienen fondo (no son recortes con transparencia) y se muestran como
-      tarjeta recortada 4:3. Con fotos propias recortadas se puede volver al producto flotando.
+- [ ] **Fotos reales recortadas.** Hoy cada producto usa una ilustración SVG propia (entera +
+      porción, mismo estilo, sin fondo) con los colores de `src/data/products.ts` (`ART`). Se
+      probaron fotos de stock (Pexels) y se descartaron: tenían fondo y no eran los productos de
+      Yins. Cuando haya fotos propias con transparencia, completar `image` de cada producto
+      (ver skill `asset-pipeline`).

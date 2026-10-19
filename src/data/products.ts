@@ -28,6 +28,15 @@ export interface Variant {
   swatch: string;
 }
 
+/** Forma de la ilustración dentro de la familia (solo «budines» tiene más de una). */
+export type ArtShape = 'loaf' | 'muffins' | 'brownie';
+
+/** Variables CSS `--art-*` de la ilustración: el color de cada producto. */
+export interface ProductArtSpec {
+  shape?: ArtShape;
+  palette: Readonly<Record<`--art-${string}`, string>>;
+}
+
 export interface Product {
   id: string;
   name: string;
@@ -40,8 +49,10 @@ export interface Product {
   formats: readonly string[];
   /** Variantes (sabor, relleno…). Vacío = sin definir. */
   variants: readonly Variant[];
-  /** Imagen recortada con transparencia, relativa a src/assets/products. `null` = placeholder. */
+  /** Imagen recortada con transparencia, relativa a src/assets/products. `null` = ilustración. */
   image: string | null;
+  /** Forma y colores de la ilustración provisoria (se usa mientras `image` sea `null`). */
+  art?: ProductArtSpec;
 }
 
 export interface Family {
@@ -52,6 +63,62 @@ export interface Family {
   theme: SceneTheme;
   products: readonly Product[];
 }
+
+const cake = (sponge: string, cream: string, top: string, shade: string): ProductArtSpec => ({
+  palette: { '--art-sponge': sponge, '--art-cream': cream, '--art-top': top, '--art-shade': shade },
+});
+const tart = (crust: string, dark: string, fill: string, topping: string): ProductArtSpec => ({
+  palette: {
+    '--art-crust': crust,
+    '--art-crust-dark': dark,
+    '--art-fill': fill,
+    '--art-topping': topping,
+  },
+});
+const cookie = (base: string, dark: string, filling: string, dots: string): ProductArtSpec => ({
+  palette: {
+    '--art-cookie': base,
+    '--art-cookie-dark': dark,
+    '--art-ddl': filling,
+    '--art-coco': dots,
+  },
+});
+const loaf = (body: string, top: string, line: string): ProductArtSpec => ({
+  shape: 'loaf',
+  palette: { '--art-loaf': body, '--art-loaf-top': top, '--art-loaf-line': line },
+});
+
+/** Color de la ilustración de cada producto (ver `ProductArt`). */
+const ART: Readonly<Record<string, ProductArtSpec>> = {
+  'carrot-cake': cake('#B8662E', '#FFF7E8', '#FFF7E8', '#7A3F18'),
+  matilda: cake('#4A2417', '#D9A05B', '#3A1A12', '#2A120C'),
+  'red-velvet': cake('#B3122E', '#FFF7EC', '#FFF7EC', '#7A0A1E'),
+  'selva-negra': cake('#3A1A12', '#FFF4E6', '#FFF4E6', '#24100B'),
+  'lemon-pie': tart('#E0A458', '#B87430', '#F6E66A', '#FFF7E0'),
+  'key-lime-pie': tart('#C98A4B', '#A86A33', '#C6DE6A', '#F4FFD0'),
+  'streusel-de-peras': tart('#D99A4E', '#B87430', '#E9C98A', '#8A5A2B'),
+  'tarta-de-frutilla': tart('#E0A458', '#B87430', '#FFF1C2', '#E0304F'),
+  'tarta-de-coco-y-ddl': tart('#D99A4E', '#B87430', '#C98A4B', '#FFF4DE'),
+  'tarta-de-ricota': tart('#E0A458', '#B87430', '#FFF7E0', '#F6E66A'),
+  cookies: cookie('#D9A05B', '#A86A33', '#3A1A12', '#3A1A12'),
+  alfajores: cookie('#E6C9A0', '#C9A27A', '#A8601F', '#FFF4DE'),
+  pepas: cookie('#E6B36A', '#C98A4B', '#C03A2B', '#C03A2B'),
+  'sablee-de-almendras': cookie('#EAD2A8', '#C9A27A', '#C9A27A', '#FFF4DE'),
+  'budin-de-limon': loaf('#E8C84A', '#FFF1B0', '#C9A22A'),
+  'budin-de-banana': loaf('#C98A4B', '#E3B26A', '#8A5A2B'),
+  'muffins-de-arandanos': {
+    shape: 'muffins',
+    palette: { '--art-muffin': '#D9A05B', '--art-cup': '#F5E6C8', '--art-berry': '#3B3A8C' },
+  },
+  brownie: {
+    shape: 'brownie',
+    palette: {
+      '--art-brownie': '#4A2417',
+      '--art-brownie-top': '#6A3B2C',
+      '--art-brownie-shade': '#2E140C',
+    },
+  },
+};
 
 /**
  * Contenido de BORRADOR: descripciones, formatos, variantes y precios son propuestas coherentes
@@ -75,8 +142,8 @@ const item = (
     label,
     swatch,
   })),
-  // Foto provisoria de stock (Pexels): ver docs/PENDING.md. Reemplazar por la foto real.
-  image: `${id}.jpg`,
+  image: null,
+  art: ART[id],
 });
 
 const WHOLE_SLICE = (whole: number, slice: number) =>
