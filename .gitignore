@@ -1,0 +1,26 @@
+# dependencias y build
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+
+# entorno y secretos
+.env
+.env.*
+!.env.example
+
+# sistema y editores
+.DS_Store
+.idea/
+*.log
+
+# Claude Code: configuración personal (la del proyecto sí se versiona)
+.claude/settings.local.json
+.claude/worktrees/
+
+# assets originales pesados (se versionan solo las versiones optimizadas)
+assets-src/
+
+# capturas de verificación y salida del navegador de pruebas
+.playwright-mcp/
+/*.png

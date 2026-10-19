@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+# TODO: agregar la línea Sitemap con la URL pública final cuando exista el dominio.

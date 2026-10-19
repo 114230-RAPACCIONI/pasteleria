@@ -1,0 +1,15 @@
+dist
+node_modules
+coverage
+package-lock.json
+.claude/settings.local.json
+.playwright-mcp
+
+.claude
+.agents
+.github/skills
+.impeccable
+.playwright-mcp
+claude-config
+PRODUCT.md
+.github/agents

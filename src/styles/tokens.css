@@ -1,0 +1,85 @@
+/*
+ * Tokens de diseño. Cada escena define su universo con variables CSS: la animación de scroll
+ * interpola estas variables, no estilos sueltos. Los valores iniciales se inyectan desde
+ * src/data/products.ts (SceneTheme) vía style en el contenedor de la escena.
+ */
+:root {
+  /* tipografía */
+  --font-display: 'Bricolage Grotesque', system-ui, sans-serif;
+  --font-mono: 'DM Mono', ui-monospace, monospace;
+
+  /* escala de espaciado */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+
+  /* formas */
+  --radius-window: 2rem;
+  --radius-pill: 999px;
+
+  /* tipografía: escala */
+  --text-xs: 0.8125rem;
+  --text-sm: 0.9375rem;
+  --text-md: 1.0625rem;
+  --text-headline: clamp(2.5rem, 4.6vw, 4.5rem);
+  --text-price: clamp(2.25rem, 3.6vw, 3.5rem);
+  --text-name: clamp(7rem, 21vw, 21rem);
+  /* nombre gigante: ancho útil de la ventana y ancho medio de un carácter, para que quepa */
+  --name-fit: 1.15;
+
+  /* neutros (cierre y botón fijo móvil) */
+  --ink: #1a0a08;
+  --paper: #ffffff;
+
+  /* escenario */
+  --target-min: 2.75rem; /* área táctil mínima: 44 px */
+  --stage-frame: var(--space-4); /* aire entre la ventana y el borde del viewport */
+  --stage-top: 5.5rem; /* alto reservado para marca/menú/pedir */
+  --stage-bottom: 6rem; /* alto reservado para progreso/siguiente */
+  --name-opacity: 0.2;
+
+  /* movimiento */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-ui: 0.2s;
+
+  /* ilustración provisoria de producto (se reemplaza por foto recortada) */
+  --art-sponge: #6a3b2c;
+  --art-cream: #fff1dc;
+  --art-top: #f6d9b6;
+  --art-shade: #4b2519;
+  --art-shadow: rgb(0 0 0 / 0.22);
+  /* tartas */
+  --art-crust: #d99a4e;
+  --art-crust-dark: #b87430;
+  --art-fill: #f6e66a;
+  --art-topping: #fff7e0;
+  /* galletitas y alfajores */
+  --art-cookie: #c98a4b;
+  --art-cookie-dark: #a86a33;
+  --art-ddl: #7a3f1a;
+  --art-coco: #fff4de;
+  /* budines y muffins */
+  --art-loaf: #d99a4e;
+  --art-loaf-top: #f1c27a;
+  --art-loaf-line: #a86a33;
+  --art-cup: #f5e6c8;
+  --art-muffin: #8a4b2a;
+
+  /* escena activa (se sobreescribe por escena) */
+  --scene-from: #ffb8be;
+  --scene-mid: #f0304f;
+  --scene-to: #b30e2c;
+  --scene-fg: #ffffff;
+  --scene-accent: #ffffff;
+  --scene-accent-fg: #b30e2c;
+  --scene-bg: linear-gradient(
+    180deg,
+    var(--scene-from) 0%,
+    var(--scene-mid) 50%,
+    var(--scene-to) 100%
+  );
+}

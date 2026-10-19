@@ -1,0 +1,214 @@
+/*
+ * Cierre «Bueno. ¿Pedimos?». Cuatro franjas con el degradé de cada familia; la elegida se
+ * ensancha y el pedido toma su tema. Los derivados de --scene-* (bg, líneas) se declaran en
+ * stage.css para .stripe y .closing__order (una variable derivada se resuelve donde se declara).
+ *
+ * Contraste: el texto chico de cada franja vive en la parte inferior, sobre un velo con el color
+ * accent-fg de su familia (igual criterio que las escenas); arriba solo hay chips accent/accent-fg.
+ */
+
+.closing {
+  --closing-canvas: #3a1008;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  min-height: 100vh;
+  padding: var(--space-12) var(--stage-frame) var(--space-6);
+  background: color-mix(in srgb, var(--closing-canvas) 45%, black);
+  color: var(--paper);
+}
+
+.closing__head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-6);
+  padding-inline: var(--space-4);
+}
+.closing__title {
+  margin: 0;
+  font-size: clamp(3rem, 9vw, 9rem);
+  font-weight: 800;
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+}
+.closing__lead {
+  max-inline-size: 20rem;
+  margin: 0;
+  font-size: var(--text-md);
+  line-height: 1.4;
+}
+
+/* ---------- franjas ---------- */
+
+.closing__stripes {
+  flex: 1;
+  display: flex;
+  gap: var(--space-2);
+  min-height: 30rem;
+}
+.stripe {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-4);
+  border-radius: 1.5rem;
+  overflow: hidden;
+  color: var(--scene-fg);
+  background:
+    linear-gradient(
+      to top,
+      color-mix(in srgb, var(--scene-accent-fg) 80%, transparent) 0%,
+      color-mix(in srgb, var(--scene-accent-fg) 80%, transparent) 55%,
+      transparent 85%
+    ),
+    var(--scene-bg);
+  transition: flex-grow 0.4s var(--ease-out);
+}
+.stripe[data-selected] {
+  flex-grow: 1.6;
+  outline: 3px solid var(--paper);
+  outline-offset: 3px;
+}
+.stripe__name {
+  align-self: flex-start;
+  font-family: var(--font-display);
+  font-size: var(--text-md);
+  font-weight: 800;
+  letter-spacing: 0;
+}
+.stripe .art {
+  position: relative;
+  left: auto;
+  bottom: auto;
+  translate: none;
+  inline-size: min(100%, 17rem);
+  margin: auto;
+}
+.stripe__list {
+  margin-top: auto;
+}
+
+/* ---------- pedido ---------- */
+
+.closing__order {
+  /* sin selección: neutro; con selección, el tema de la familia elegida (inline) */
+  --scene-fg: var(--paper);
+  --scene-accent: var(--paper);
+  --scene-accent-fg: var(--ink);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4) var(--space-6);
+  padding: var(--space-4) var(--space-6);
+  border: 2px solid var(--scene-accent);
+  border-radius: 2rem;
+  background: var(--scene-accent-fg);
+  color: var(--scene-accent);
+}
+.closing__summary {
+  flex: 1 1 14rem;
+}
+.closing__summary p {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-1) var(--space-3);
+  margin: 0;
+  font-size: var(--text-md);
+}
+.closing__summary strong {
+  font-size: var(--text-price);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+.closing__kicker,
+.closing__price {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.closing__order .order--closing {
+  min-height: 3.25rem;
+  font-size: var(--text-md);
+}
+
+/* ---------- botón fijo móvil ---------- */
+
+.sticky-order {
+  position: fixed;
+  inset: auto var(--space-3) calc(var(--space-3) + env(safe-area-inset-bottom));
+  z-index: 20;
+  transition:
+    transform 0.25s var(--ease-out),
+    opacity 0.25s;
+}
+.sticky-order--hidden {
+  transform: translateY(160%);
+  opacity: 0;
+  pointer-events: none;
+}
+.sticky-order .order--sticky {
+  inline-size: 100%;
+  min-height: 3.25rem;
+  background: var(--ink);
+  color: var(--paper);
+  box-shadow:
+    0 0 0 2px var(--paper),
+    0 8px 24px rgb(0 0 0 / 0.35);
+}
+.sticky-order .order--sticky[aria-disabled='true'] {
+  outline-color: var(--paper);
+}
+
+/* ---------- pantallas medianas y móvil ---------- */
+
+@media (max-width: 1099px) {
+  .closing__stripes {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .stripe[data-selected] {
+    flex-grow: 1;
+  }
+}
+
+@media (max-width: 767px) {
+  .closing {
+    padding: var(--space-8) var(--space-2) var(--space-2);
+    gap: var(--space-4);
+  }
+  .closing__head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-3);
+    padding-inline: var(--space-3);
+  }
+  .closing__stripes {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+  .stripe {
+    flex: none;
+  }
+  .stripe .art {
+    inline-size: 9rem;
+    margin-block: 0;
+  }
+  /* el pedido acompaña mientras se elige y nunca tapa el final */
+  .closing__order {
+    position: sticky;
+    bottom: calc(var(--space-2) + env(safe-area-inset-bottom));
+    z-index: 5;
+    padding: var(--space-3) var(--space-4);
+    border-radius: 1.5rem;
+  }
+  .closing__order .order--closing {
+    inline-size: 100%;
+  }
+}
