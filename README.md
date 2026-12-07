@@ -3,8 +3,7 @@
 Landing comercial con un escenario fijo que se transforma con el scroll (tortas, tartas,
 galletitas y alfajores, budines y muffins) y pedido directo por WhatsApp. React + Vite + TypeScript + GSAP.
 
-> Estado: **entorno de desarrollo preparado**. La landing todavía no está construida;
-> `src/App.tsx` es un esqueleto que valida la configuración.
+**Demo:** https://pasteleria-five-wheat.vercel.app
 
 ## Empezar
 
